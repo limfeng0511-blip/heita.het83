@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客戶資料｜黑塔帽子代練</title>
+    <meta name="description" content="黑塔帽子代練客戶資料：客戶名字、帳號 ID、金額、服務項目、付款情況。">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=20261130">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <style>
+        .order-wrap { max-width: 900px; margin: 0 auto; }
+        .order-card { background: rgba(26, 5, 51, .72); border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; padding: 30px; backdrop-filter: blur(5px); }
+        .order-card h2 { text-align: center; color: var(--pink); font-size: 2rem; margin-bottom: 8px; }
+        .order-sub { text-align: center; color: var(--text-dim); font-size: .9rem; margin-bottom: 26px; line-height: 1.7; }
+        .order-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end; }
+        .order-form .span2 { grid-column: 1 / -1; }
+        .order-form label { display: block; font-size: .85rem; color: var(--text-dim); margin-bottom: 6px; }
+        .order-form input, .order-form select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(13, 2, 24, .75); color: #fff; font-size: 1rem; }
+        .order-form input:focus, .order-form select:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 3px rgba(244, 114, 182, .2); }
+        .order-form .btn { grid-column: 1 / -1; }
+        .order-services { display: flex; flex-wrap: wrap; gap: 8px; }
+        .order-services label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(13, 2, 24, .75); font-size: .85rem; color: #fff; cursor: pointer; }
+        .order-services input[type="checkbox"] { accent-color: var(--pink); width: 16px; height: 16px; }
+        .order-free { margin-top: 12px; }
+        .order-free label { margin-bottom: 6px; }
+        .order-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table.order-table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: .9rem; min-width: 760px; }
+        table.order-table th, table.order-table td { border: 1px solid rgba(255, 255, 255, .1); padding: 8px 10px; text-align: left; vertical-align: middle; }
+        table.order-table th { background: rgba(124, 58, 237, .8); color: #fff; white-space: nowrap; }
+        table.order-table tr:nth-child(even) td { background: rgba(26, 5, 51, .5); }
+        table.order-table select.status-select { width: 100%; min-width: 92px; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(13, 2, 24, .9); color: #fff; font-size: .85rem; font-weight: 700; cursor: pointer; }
+        table.order-table select.status-select:focus { outline: none; border-color: var(--pink); }
+        .order-empty { text-align: center; color: var(--text-dim); padding: 20px; }
+        .order-back { text-align: center; margin-top: 18px; }
+        .order-msg { text-align: center; margin-top: 12px; min-height: 20px; color: var(--pink-light); }
+    </style>
+</head>
+<body>
+    <div id="admin-gate">
+        <div class="order-card">
+            <h2>客戶資料</h2>
+            <p class="order-sub">管理員驗證</p>
+            <form class="order-form" id="admin-form">
+                <div>
+                    <label for="admin-pass">管理密碼</label>
+                    <input id="admin-pass" type="password" placeholder="請輸入管理密碼" required>
+                </div>
+                <button type="submit" class="btn primary">進入</button>
+                <p class="order-msg" id="admin-msg"></p>
+            </form>
+            <p class="order-back"><a href="index.html">← 回首頁</a></p>
+        </div>
+    </div>
+
+    <div id="admin-content" style="display: none;">
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-container">
+                        <img src="tower-1.gif" alt="小黑塔" class="logo-gif">
+                        <h1 class="main-title">黑塔帽子代練</h1>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">首頁</a></li>
+                        <li><a href="客戶資料.html">客戶資料</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section class="order-page">
+                <div class="container">
+                    <div class="order-card">
+                        <h2>客戶資料</h2>
+                        <p class="order-sub">客戶名字、帳號 ID、金額、服務項目、買單時間。<br>服務項目可勾選，也可以直接打字；付款情況直接在表格裡改，改完自動儲存。</p>
+                        <form class="order-form" id="order-form">
+                            <div>
+                                <label for="o-name">客戶名字</label>
+                                <input id="o-name" type="text" placeholder="例如：王小明" required>
+                            </div>
+                            <div>
+                                <label for="o-account">客戶帳號 ID（賬號）</label>
+                                <input id="o-account" type="text" placeholder="例如：abc123xyz" required>
+                            </div>
+                            <div>
+                                <label for="o-pass">客戶密碼</label>
+                                <input id="o-pass" type="text" placeholder="例如：abc123" required>
+                            </div>
+                            <div class="span2">
+                                <label>服務項目（可多選，選了會自動填入下面欄位）</label>
+                                <div class="order-services">
+                                    <label><input type="checkbox" class="service-check-input" data-price="350" value="三路深淵 滿星">三路深淵 滿星（NT$350）</label>
+                                    <label><input type="checkbox" class="service-check-input" data-price="250" value="異相三騎士 滿星">異相三騎士 滿星（NT$250）</label>
+                                    <label><input type="checkbox" class="service-check-input" data-price="150" value="王棋 滿星">王棋 滿星（NT$150）</label>
+                                    <label><input type="checkbox" class="service-check-input" data-price="150" value="主線＋支線（一版本全清）">主線＋支線（一版本全清）（NT$150）</label>
+                                    <label><input type="checkbox" class="service-check-input" data-price="150" value="大活動 全清">大活動 全清（NT$150）</label>
+                                    <label><input type="checkbox" class="service-check-input" data-price="100" value="小活動 全清">小活動 全清（NT$100）</label>
+                                    <label><input type="checkbox" class="service-check-input" data-price="3" value="地圖寶箱（每個）">地圖寶箱（每個）（NT$3）</label>
+                                    <label><input type="checkbox" class="service-check-input" data-price="20" value="地圖隱藏任務＋小支線（每張圖）">地圖隱藏任務＋小支線（每張圖）（NT$20）</label>
+                                    <label><input type="checkbox" class="service-check-input" data-price="150" value="代農抽卡資源（每 10 抽份量）">代農抽卡資源（每 10 抽份量）（NT$150）</label>
+                                    <label><input type="checkbox" class="service-check-input" data-price="800" value="全套托管（一個月）">全套托管（一個月）（NT$800）</label>
+                                </div>
+                                <div class="order-free">
+                                    <label for="o-service-text">服務項目內容（可直接打字，也能改上面選好的）</label>
+                                    <input id="o-service-text" type="text" placeholder="例如：三路深淵 滿星、王棋 滿星＋代農 20 抽">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="o-amount">金額（NT$）</label>
+                                <input id="o-amount" type="number" min="0" step="1" value="0" placeholder="可自己打" required>
+                            </div>
+                            <div>
+                                <label for="o-time">買單時間</label>
+                                <input id="o-time" type="date" required>
+                            </div>
+                            <div>
+                                <label for="o-platform">客戶來源平台</label>
+                                <select id="o-platform">
+                                    <option value="">請選</option>
+                                    <option value="Threads">Threads</option>
+                                    <option value="Instagram">Instagram</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn primary">加入紀錄</button>
+                            <p class="order-msg" id="order-msg"></p>
+                        </form>
+                        <div id="order-list"></div>
+                        <p class="order-back"><a href="index.html">← 回首頁</a></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 herta.hat83 保留所有權利.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const ORDERS_KEY = 'ht_orders';
+        const ADMIN_PASS = 'haiyantm';
+        const STATUS_LIST = ['未付', '定金', '付清', '預約'];
+
+        function getOrders() { try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch (e) { return []; } }
+        function saveOrders(list) { localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); }
+
+        function todayLocal() {
+            const d = new Date();
+            const p = (n) => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+        }
+
+        function statusColor(s) {
+            if (s === '付清') return '#4ade80';
+            if (s === '定金') return '#facc15';
+            if (s === '未付') return '#f87171';
+            if (s === '預約') return '#60a5fa';
+            return '#e9d5ff';
+        }
+
+        function statusOptions(current) {
+            const cur = STATUS_LIST.indexOf(current) >= 0 ? current : '未付';
+            return STATUS_LIST.map(function (s) {
+                return '<option value="' + s + '"' + (s === cur ? ' selected' : '') + '>' + s + '</option>';
+            }).join('');
+        }
+
+        function renderOrders() {
+            const listEl = document.getElementById('order-list');
+            const orders = getOrders();
+            if (!orders.length) {
+                listEl.innerHTML = '<div class="order-empty">還沒有客戶資料。</div>';
+                return;
+            }
+            let html = '<div class="order-table-wrap"><table class="order-table"><thead><tr>'
+                + '<th>客戶名字</th><th>帳號 ID</th><th>客戶密碼</th><th>服務項目</th><th>金額</th>'
+                + '<th>付款情況</th><th>買單時間</th><th>來源平台</th><th>動作</th>'
+                + '</tr></thead><tbody>';
+            orders.forEach(function (o) {
+                const st = STATUS_LIST.indexOf(o.status) >= 0 ? o.status : '未付';
+                html += '<tr>'
+                    + '<td>' + o.name + '</td>'
+                    + '<td>' + o.account + '</td>'
+                    + '<td>' + o.pass + '</td>'
+                    + '<td>' + o.service + '</td>'
+                    + '<td>NT$ ' + o.amount + '</td>'
+                    + '<td><select class="status-select" data-id="' + o.id + '" '
+                    + 'style="color:' + statusColor(st) + ';border-color:' + statusColor(st) + '" '
+                    + 'onchange="setStatus(this)">' + statusOptions(st) + '</select></td>'
+                    + '<td>' + o.time + '</td>'
+                    + '<td>' + (o.platform || '') + '</td>'
+                    + '<td><button class="btn btn-remove" onclick="deleteOrder(' + o.id + ')">刪除</button></td>'
+                    + '</tr>';
+            });
+            html += '</tbody></table></div>';
+            listEl.innerHTML = html;
+        }
+
+        // 直接在表格裡改付款情況 → 立刻存檔
+        function setStatus(sel) {
+            const id = Number(sel.dataset.id);
+            const orders = getOrders();
+            const target = orders.filter(function (o) { return o.id === id; })[0];
+            if (!target) return;
+            target.status = sel.value;
+            saveOrders(orders);
+            sel.style.color = statusColor(sel.value);
+            sel.style.borderColor = statusColor(sel.value);
+            const msg = document.getElementById('order-msg');
+            msg.textContent = '已更新：' + target.name + ' → ' + sel.value;
+            setTimeout(function () { msg.textContent = ''; }, 1800);
+        }
+
+        function deleteOrder(id) {
+            if (!confirm('確定要刪除這筆客戶資料嗎？')) return;
+            const orders = getOrders().filter(function (o) { return o.id !== id; });
+            saveOrders(orders);
+            renderOrders();
+        }
+
+        document.getElementById('order-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('o-name').value.trim();
+            const account = document.getElementById('o-account').value.trim();
+            const pass = document.getElementById('o-pass').value;
+            const serviceText = document.getElementById('o-service-text').value.trim();
+            const amount = Number(document.getElementById('o-amount').value) || 0;
+            const time = document.getElementById('o-time').value;
+
+            if (!name || !account || !pass || !serviceText || !time) {
+                document.getElementById('order-msg').textContent = '請填完整欄位喔！';
+                return;
+            }
+            if (amount <= 0) {
+                document.getElementById('order-msg').textContent = '金額要填大於 0 喔！';
+                return;
+            }
+
+            const orders = getOrders();
+            orders.unshift({
+                id: Date.now(),
+                name: name,
+                account: account,
+                pass: pass,
+                service: serviceText,
+                amount: amount,
+                time: time,
+                platform: document.getElementById('o-platform').value,
+                status: '未付'
+            });
+            saveOrders(orders);
+            renderOrders();
+
+            document.getElementById('order-form').reset();
+            document.getElementById('o-amount').value = 0;
+            document.getElementById('o-time').value = todayLocal();
+            document.getElementById('order-msg').textContent = '已加入！付款情況預設「未付」，可直接在表格裡改。';
+            setTimeout(function () { document.getElementById('order-msg').textContent = ''; }, 2500);
+        });
+
+        // 勾選服務項目 → 自動填進「服務項目內容」並加總金額（金額仍可自己改）
+        function syncServices() {
+            const checked = Array.from(document.querySelectorAll('.service-check-input:checked'))
+                .filter(function (el) { return el.value; });
+            document.getElementById('o-service-text').value =
+                checked.map(function (el) { return el.value; }).join('、');
+            document.getElementById('o-amount').value =
+                checked.reduce(function (s, el) { return s + Number(el.dataset.price); }, 0);
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('.service-check-input'), function (el) {
+            el.addEventListener('change', syncServices);
+        });
+
+        document.getElementById('o-time').value = todayLocal();
+        renderOrders();
+
+        // ===== 管理員密碼 gate =====
+        function checkAdmin(e) {
+            e.preventDefault();
+            const p = document.getElementById('admin-pass').value;
+            if (p === ADMIN_PASS) {
+                sessionStorage.setItem('ht_admin', ADMIN_PASS);
+                document.getElementById('admin-gate').style.display = 'none';
+                document.getElementById('admin-content').style.display = 'block';
+            } else {
+                document.getElementById('admin-msg').textContent = '管理密碼錯誤';
+            }
+        }
+        document.getElementById('admin-form').addEventListener('submit', checkAdmin);
+        if (sessionStorage.getItem('ht_admin') === ADMIN_PASS) {
+            document.getElementById('admin-gate').style.display = 'none';
+            document.getElementById('admin-content').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
