@@ -13,23 +13,32 @@ function renderHeroVideo() {
     if (!box) return;
 
     if (YT_VIDEO_ID) {
-        const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube.com/embed/${YT_VIDEO_ID}`
-            + '?autoplay=1&mute=1&loop=1&playlist=' + YT_VIDEO_ID
-            + '&controls=0&modestbranding=1&rel=0&playsinline=1';
-        iframe.title = '代打實錄';
-        iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-        iframe.setAttribute('allowfullscreen', '');
-        iframe.className = 'hero-video-frame';
-        box.appendChild(iframe);
-
-        const link = document.createElement('a');
-        link.className = 'hero-video-link';
-        link.href = YT_CHANNEL;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.innerHTML = '<i class="fa-brands fa-youtube"></i> 看更多影片';
-        box.appendChild(link);
+        // 先放封面，點了才載入播放器：載入快、看起來也乾淨
+        box.innerHTML = `
+            <button class="hero-video-poster" type="button" aria-label="播放代打實錄">
+                <img src="https://i.ytimg.com/vi/${YT_VIDEO_ID}/maxresdefault.jpg" alt=""
+                     onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${YT_VIDEO_ID}/hqdefault.jpg'">
+                <span class="hero-play"><i class="fas fa-play"></i></span>
+                <span class="hero-video-caption">
+                    <strong>代打實錄</strong>
+                    <em>異項仲裁 · 騎士關第二關</em>
+                </span>
+            </button>
+            <a class="hero-video-link" href="${YT_CHANNEL}" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-youtube"></i> 看更多影片
+            </a>
+        `;
+        const poster = box.querySelector('.hero-video-poster');
+        poster.addEventListener('click', function () {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube.com/embed/${YT_VIDEO_ID}`
+                + '?autoplay=1&rel=0&playsinline=1';
+            iframe.title = '代打實錄';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.className = 'hero-video-frame';
+            this.replaceWith(iframe);
+        });
         return;
     }
 
@@ -46,6 +55,27 @@ function renderHeroVideo() {
             </a>
         </div>
     `;
+}
+
+// ===== 影音區：點擊才載入 YouTube（不拖慢首頁） =====
+function setupVideoCards() {
+    document.querySelectorAll('.video-card').forEach(card => {
+        card.addEventListener('click', function () {
+            if (this.dataset.loaded) return;
+            const id = this.dataset.video;
+            if (!id) return;
+            this.dataset.loaded = '1';
+            const frame = document.createElement('iframe');
+            frame.className = 'video-frame';
+            frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+            frame.title = this.getAttribute('aria-label') || '影片';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            frame.setAttribute('allowfullscreen', '');
+            this.innerHTML = '';
+            this.appendChild(frame);
+            this.style.cursor = 'default';
+        });
+    });
 }
 
 // ===== 專區分頁切換 =====
@@ -141,6 +171,11 @@ function updateCartDisplay() {
 
     const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
     if (countFloat) countFloat.textContent = totalItems;
+    const countBar = document.getElementById('cart-count-bar');
+    if (countBar) {
+        countBar.textContent = totalItems;
+        countBar.style.display = totalItems > 0 ? 'inline-flex' : 'none';
+    }
 
     if (cart.length === 0) {
         cartItems.innerHTML = '<p class="cart-empty">清單是空的</p>';
@@ -306,6 +341,8 @@ let activeGif = null;
 let gifLocked = false;
 function spawnClickGif(e) {
     if (gifLocked || activeGif) return;
+    // 點按鈕、連結、表單時不要冒出 gif，才不會擋住操作
+    if (e.target.closest('a, button, input, select, textarea, summary, label, .video-card')) return;
     const el = document.createElement('img');
     el.src = randomTowerGif();
     el.className = 'click-gif';
@@ -331,15 +368,12 @@ function setupReveal() {
     }
     const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            const el = entry.target;
             if (entry.isIntersecting) {
-                el.classList.add('visible');
-                io.unobserve(el);
-            } else if (el.getBoundingClientRect().top < 0) {
-                el.classList.remove('visible');
+                entry.target.classList.add('visible');
+                io.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach(el => io.observe(el));
 }
 
@@ -350,6 +384,7 @@ document.addEventListener('DOMContentLoaded', function () {
     setupTowers();
     setupReveal();
     renderHeroVideo();
+    setupVideoCards();
 
     // 按鈕點擊回饋
     document.querySelectorAll('.add-to-cart').forEach(btn => {
@@ -360,16 +395,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // header 滾動
+    const headerEl = document.querySelector('header');
     window.addEventListener('scroll', function () {
-        const header = document.querySelector('header');
-        if (window.scrollY > 100) {
-            header.style.background = 'linear-gradient(135deg, rgba(26,5,51,0.95) 0%, rgba(58,16,84,0.95) 100%)';
-            header.style.backdropFilter = 'blur(10px)';
-        } else {
-            header.style.background = 'rgba(26, 5, 51, 0.85)';
-            header.style.backdropFilter = 'blur(10px)';
-        }
-    });
+        if (headerEl) headerEl.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
 
     // 導覽列高亮
     const sections = document.querySelectorAll('section[id]');
@@ -389,13 +418,3 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
-
-// 導覽列高亮樣式
-const style = document.createElement('style');
-style.textContent = `
-    nav a.active {
-        color: var(--pink, #ff4d9d);
-        border-bottom: 3px solid var(--pink, #ff4d9d);
-    }
-`;
-document.head.appendChild(style);

@@ -1581,3 +1581,1100 @@ footer {
     .qty-cell { justify-content: center; }
     .qty-input { width: 90px; }
 }
+
+/* ============================================================
+   2026-12 視覺升級：系統字體、玻璃質感、手機優先
+   ============================================================ */
+
+:root {
+    --radius: 20px;
+    --radius-sm: 14px;
+    --header-h: 64px;
+    --glass: rgba(26, 5, 51, .55);
+    --line: rgba(255, 255, 255, .09);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 14px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "PingFang TC", "Helvetica Neue", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: .01em;
+    background: url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+body::before {
+    background: rgba(26, 5, 51, 0.78);
+}
+
+/* ---------- 標題層級 ---------- */
+h2 {
+    font-size: clamp(1.7rem, 4.6vw, 2.3rem);
+    letter-spacing: .06em;
+    font-weight: 800;
+}
+
+.main-title {
+    font-family: inherit;
+    font-size: 1.05rem;
+    letter-spacing: .04em;
+    font-weight: 800;
+}
+
+/* ---------- 頂部導覽 ---------- */
+header {
+    height: var(--header-h);
+    padding: 0;
+    display: block;
+    align-items: center;
+    background: rgba(13, 2, 24, .72);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+    padding-top: env(safe-area-inset-top);
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    min-width: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex: 0 0 auto;
+}
+
+.logo-gif {
+    width: 38px;
+    height: 38px;
+    animation: none;
+}
+
+nav { margin-left: auto; min-width: 0; }
+
+nav ul {
+    flex-wrap: nowrap;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0;
+}
+
+nav ul::-webkit-scrollbar { display: none; }
+
+nav a {
+    display: block;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .72);
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+}
+
+nav a:hover { color: #fff; text-shadow: none; background: rgba(255, 255, 255, .08); }
+nav a.active { background: rgba(255, 255, 255, .14); color: #fff; border-bottom: 0; }
+
+.header-cta {
+    flex: 0 0 auto;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: .87rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    box-shadow: 0 6px 18px rgba(236, 72, 153, .32);
+    transition: transform .15s ease, box-shadow .2s ease;
+}
+
+.header-cta:active { transform: scale(.95); }
+
+main { margin-top: var(--header-h); padding-bottom: 30px; }
+
+/* ---------- 按鈕 ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    box-shadow: none;
+    touch-action: manipulation;
+    transition: transform .16s cubic-bezier(.34, 1.4, .64, 1), box-shadow .2s ease, filter .2s ease;
+}
+
+.btn.primary { background: linear-gradient(135deg, #7c3aed, #c026d3); box-shadow: 0 10px 26px rgba(124, 58, 237, .35); }
+.btn.secondary { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); box-shadow: none; }
+.btn.add-to-cart { background: linear-gradient(135deg, #a855f7, #ec4899); }
+.btn:active { transform: scale(.96); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, .38); }
+
+@media (hover: none) {
+    .btn:hover, .plan-card:hover, .service-card:hover, a.contact-item:hover { transform: none; box-shadow: none; }
+}
+
+/* ---------- 區塊節奏 ---------- */
+.services, .pricing, .works, .faq, .contact, .cart-page, .videos, .how, .about {
+    max-width: 1120px;
+    margin: 0 auto 26px;
+    padding: 44px 22px;
+    border-radius: 26px;
+    border: 1px solid var(--line);
+    background: rgba(13, 2, 24, .62);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+}
+
+.proof-strip, .trust-bar { max-width: 1120px; margin-left: auto; margin-right: auto; }
+
+/* ---------- 卡片統一 ---------- */
+.proof-item, .trust-item, .service-card, .plan-card, .work-card, .contact-item, .faq-item, .coming-soon-card, .price-table, #cart-items, .cart-total, .testimonial {
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: none;
+}
+
+.service-card { padding: 28px 24px; }
+.service-card i { font-size: 2.2rem; margin-bottom: 14px; }
+
+/* ---------- Hero ---------- */
+.hero {
+    animation: none;
+    padding: clamp(48px, 9vw, 96px) 0 clamp(28px, 5vw, 56px);
+    min-height: auto;
+}
+
+.hero h2 {
+    font-family: inherit;
+    font-size: clamp(2.1rem, 8vw, 4rem);
+    letter-spacing: .06em;
+    margin-bottom: 22px;
+    animation: none;
+    filter: drop-shadow(0 0 30px rgba(244, 114, 182, .35));
+}
+
+.hero-eyebrow {
+    font-size: .78rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: rgba(233, 213, 255, .75);
+    margin-bottom: 14px;
+}
+
+.hero-sub {
+    font-size: 1rem !important;
+    letter-spacing: .12em !important;
+    color: rgba(233, 213, 255, .85);
+    margin-bottom: 22px !important;
+}
+
+.status-badge {
+    font-size: .84rem;
+    padding: 8px 16px;
+    margin-bottom: 22px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.cta-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.cta-buttons .btn { padding: 14px 30px; font-size: 1rem; border-radius: 999px; margin: 0; }
+
+.hero-social a { width: 42px; height: 42px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+.hero-video { max-width: 640px; margin-top: 36px; }
+.hero-video-frame { border-radius: 22px; border-color: var(--line); box-shadow: 0 26px 60px rgba(0, 0, 0, .5); }
+
+/* ---------- 實績條 ---------- */
+.proof-strip { margin-top: 0; margin-bottom: 26px; }
+.proof-grid { gap: 12px; }
+.proof-item { padding: 16px 14px; }
+.proof-item strong { font-size: 1.35rem; color: #fff; }
+
+/* ---------- 價格表 ---------- */
+.price-table { overflow: hidden; }
+.price-header { font-size: .85rem; padding: 14px 18px; background: rgba(124, 58, 237, .55); letter-spacing: .08em; }
+.price-row { padding: 16px 18px; font-size: .95rem; }
+.price-row > div:first-child { color: rgba(255, 255, 255, .92); }
+.qty-cell { justify-content: flex-end; }
+.qty-input { width: 72px; padding: 9px 6px; border-radius: 10px; }
+
+.plan-card { padding: 26px 20px; }
+.plan-price { font-size: 1.9rem; }
+.price-group-title { margin: 38px 0 16px; font-size: 1.1rem; letter-spacing: .04em; }
+
+/* ---------- 作品 ---------- */
+.work-photo { height: 190px; background: #14061f; }
+.testimonial-text { font-size: 1.2rem; }
+
+/* ---------- 影音區 ---------- */
+.videos h2 { margin-bottom: 10px; }
+
+.video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    justify-items: center;
+    margin-top: 8px;
+}
+
+.video-card {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+    cursor: pointer;
+    display: block;
+    aspect-ratio: 9 / 16;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.video-card.wide {
+    grid-column: 1 / -1;
+    width: min(100%, 780px);
+    aspect-ratio: 16 / 9;
+}
+
+.video-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: .9;
+    transition: transform .5s ease, opacity .3s ease;
+}
+
+.video-card:hover img { transform: scale(1.04); opacity: 1; }
+.video-card:active { transform: scale(.985); }
+
+.video-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(13, 2, 24, .55);
+    border: 1px solid rgba(255, 255, 255, .5);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 1.05rem;
+    padding-left: 4px;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.video-card:hover .video-play { background: rgba(236, 72, 153, .85); transform: scale(1.06); }
+
+.video-meta {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 42px 16px 14px;
+    text-align: left;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .82));
+    display: block;
+}
+
+.video-meta strong { display: block; font-size: .95rem; color: #fff; font-weight: 700; }
+.video-meta em { display: block; font-style: normal; font-size: .78rem; color: rgba(233, 213, 255, .8); margin-top: 2px; }
+
+.video-card .video-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* ---------- 詢價清單頁 ---------- */
+.cart-page { padding-bottom: 34px; }
+.cart-total .btn { border-radius: 999px; }
+
+/* ---------- 頁尾 ---------- */
+footer {
+    max-width: 1120px;
+    margin: 0 auto calc(24px + env(safe-area-inset-bottom));
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    font-size: .82rem;
+    color: rgba(233, 213, 255, .6);
+}
+
+/* ---------- 浮動黑塔 ---------- */
+.tower-field { z-index: 1; }
+.tower-left img.tower-small { opacity: .8; }
+.cart-float { bottom: calc(22px + env(safe-area-inset-bottom)); right: 18px; z-index: 900; }
+.cart-float .cart-icon { box-shadow: 0 12px 28px rgba(0, 0, 0, .45); }
+
+/* ---------- 動畫 ---------- */
+.reveal { transition: opacity .7s cubic-bezier(.22, .61, .36, 1), transform .7s cubic-bezier(.22, .61, .36, 1); }
+.success-message, .error-message { border-radius: var(--radius-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 820px) {
+    :root { --header-h: 56px; }
+
+    header .container {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+    header .logo { flex: 0 0 auto; }
+    .main-title { display: none; }
+    .logo-gif { width: 32px; height: 32px; }
+    nav a { padding: 7px 10px; font-size: .84rem; }
+    .header-cta { padding: 8px 12px; font-size: .8rem; }
+
+    main { margin-top: var(--header-h); }
+
+    .hero { padding: 40px 0 24px; }
+    .hero h2 { font-size: clamp(1.9rem, 9.5vw, 2.6rem); letter-spacing: .04em; }
+    .cta-buttons .btn { flex: 1 1 auto; }
+
+    .services, .pricing, .works, .faq, .contact, .cart-page, .videos, .how, .about {
+        margin-left: 10px;
+        margin-right: 10px;
+        padding: 32px 16px;
+        border-radius: 22px;
+    }
+
+    .proof-strip, .trust-bar { margin-left: 10px; margin-right: 10px; }
+    .proof-item strong { font-size: 1.2rem; }
+
+    .price-header { display: none; }
+    .price-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        text-align: left;
+        padding: 16px;
+    }
+    .price-row > div:nth-child(2) { color: var(--pink-light); font-weight: 700; }
+    .price-row .btn { width: 100%; }
+    .qty-cell { justify-content: flex-start; }
+
+    .video-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .video-card.wide { width: 100%; }
+    .video-play { width: 52px; height: 52px; font-size: .95rem; }
+
+    .tower-right img.tower-big { display: none; }
+    .tower-left img.tower-small { width: 44px; opacity: .55; }
+
+    footer { margin-left: 10px; margin-right: 10px; }
+}
+
+@media (max-width: 420px) {
+    nav a { padding: 7px 8px; font-size: .8rem; }
+    .header-cta { padding: 7px 11px; font-size: .78rem; }
+
+    .video-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .video-card.portrait { width: 100%; }
+    .video-card.wide { aspect-ratio: 16 / 9; }
+    .video-meta { padding: 30px 10px 10px; }
+    .video-meta strong { font-size: .78rem; }
+    .video-meta em { font-size: .66rem; }
+    .video-play { width: 42px; height: 42px; font-size: .8rem; }
+
+    /* 聯絡方式：橫向排列，比較省空間 */
+    .contact-item {
+        flex-direction: row;
+        text-align: left;
+        gap: 14px;
+        padding: 14px 16px;
+    }
+    .contact-item i { font-size: 1.35rem; }
+    .contact-item h3 { font-size: .98rem; }
+    .contact-item p { font-size: .84rem; }
+
+}
+/* ============================================================
+   2026-12 第二輪：提示訊息改成置頂 toast、觸控細節
+   ============================================================ */
+
+/* 提示訊息：固定在畫面上方，不會出現在頁面最底部看不到 */
+.success-message,
+.error-message {
+    position: fixed;
+    top: calc(var(--header-h) + 12px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%) translateY(-12px);
+    z-index: 2000;
+    width: max-content;
+    max-width: min(92vw, 460px);
+    margin: 0;
+    padding: 13px 20px;
+    border-radius: 999px;
+    font-size: .92rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    transition: opacity .22s ease, transform .22s cubic-bezier(.34, 1.4, .64, 1);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .5);
+    pointer-events: none;
+}
+
+.success-message { background: rgba(168, 85, 247, .92); }
+.error-message { background: rgba(190, 24, 93, .92); }
+
+.success-message[style*="block"],
+.error-message[style*="block"] {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 觸控回饋：按下去就縮，像 iOS */
+.tab-btn,
+.price-row .btn,
+.cart-item .btn,
+.contact-item,
+summary {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.contact-item:active,
+.work-card:active,
+.proof-item:active,
+.plan-card:active {
+    transform: scale(.985);
+}
+
+.contact-item,
+.work-card,
+.proof-item,
+.plan-card {
+    transition: transform .18s ease, border-color .2s ease, background-color .2s ease;
+}
+
+/* 橫向溢出保險 */
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* 滾動到錨點時不要被 header 蓋住 */
+section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
+
+/* 影音區標題與說明間距 */
+.videos .section-sub { margin-bottom: 22px; }
+.videos .works-note { margin-bottom: 0; }
+/* 首頁影片封面（點了才播） */
+.hero-video-poster {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    background: #000;
+    cursor: pointer;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, .5);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .2s ease;
+}
+
+.hero-video-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: .92;
+    transition: transform .6s ease, opacity .3s ease;
+}
+
+.hero-video-poster:hover img { transform: scale(1.03); opacity: 1; }
+.hero-video-poster:active { transform: scale(.99); }
+
+.hero-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    padding-left: 4px;
+    color: #fff;
+    font-size: 1.1rem;
+    background: rgba(13, 2, 24, .5);
+    border: 1px solid rgba(255, 255, 255, .55);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: background .2s ease, transform .2s ease;
+}
+
+.hero-video-poster:hover .hero-play { background: rgba(236, 72, 153, .9); transform: scale(1.06); }
+
+.hero-video-caption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 48px 18px 16px;
+    text-align: left;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .85));
+}
+
+.hero-video-caption strong { display: block; font-size: 1rem; color: #fff; }
+.hero-video-caption em { display: block; font-style: normal; font-size: .8rem; color: rgba(233, 213, 255, .82); margin-top: 2px; }
+
+.hero-video .hero-video-link { margin-top: 14px; }
+/* ============================================================
+   2026-12 第三輪：手機導覽、分類切換、細節
+   ============================================================ */
+
+/* 手機：導覽可橫向滑動，右側淡出，CTA 永遠看得到 */
+@media (max-width: 820px) {
+    header .container { padding: 0 12px; }
+
+    nav {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-left: 0;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+    }
+
+    nav ul {
+        gap: 0;
+        justify-content: flex-start;
+        padding-right: 26px;
+    }
+
+    nav a {
+        padding: 7px 9px;
+        font-size: .82rem;
+        letter-spacing: 0;
+    }
+
+    .header-cta {
+        padding: 8px 13px;
+        font-size: .8rem;
+        white-space: nowrap;
+    }
+
+    /* 手機不要飄浮黑塔，會壓到內文 */
+    .tower-field { display: none; }
+
+    /* 大標上面那行小字：縮小、不要換行 */
+    .hero .hero-eyebrow {
+        font-size: .74rem;
+        letter-spacing: .16em;
+        white-space: nowrap;
+        color: rgba(233, 213, 255, .7);
+    }
+
+    /* 遊戲分頁：做成 iOS 分段控制項 */
+    .game-tabs {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .06);
+        border: 1px solid var(--line);
+        max-width: 420px;
+        margin: 0 auto 26px;
+    }
+
+    .game-tabs .tab-btn,
+    .game-tabs .tab-btn:nth-child(2) {
+        flex: 1 1 0;
+        min-width: 0;
+        margin: 0;
+        padding: 10px 6px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: rgba(255, 255, 255, .68);
+        font-size: .85rem;
+        font-weight: 700;
+        white-space: nowrap;
+        box-shadow: none;
+    }
+
+    .game-tabs .tab-btn.active {
+        background: linear-gradient(135deg, #7c3aed, #c026d3);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(124, 58, 237, .35);
+    }
+
+    /* 方案卡片：標籤不要飄在卡片外 */
+    .plan-tag { position: static; display: inline-block; margin-bottom: 10px; }
+
+    .video-card.portrait { width: 100%; }
+
+    /* 聯絡方式：橫向排列，比較省空間 */
+    .contact-item {
+        flex-direction: row;
+        text-align: left;
+        gap: 14px;
+        padding: 15px 16px;
+    }
+    .contact-item i { font-size: 1.5rem; }
+    .contact-item h3 { font-size: 1rem; }
+    .contact-item p { font-size: .85rem; }
+}
+
+@media (max-width: 420px) {
+    nav a { padding: 7px 8px; font-size: .8rem; }
+    .header-cta { padding: 7px 11px; font-size: .78rem; }
+}
+/* 詢價清單：手機上改成兩列，按鈕不會擠成兩行 */
+@media (max-width: 820px) {
+    .cart-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        row-gap: 10px;
+        column-gap: 10px;
+        padding: 16px 0;
+    }
+
+    .cart-item-info { grid-column: 1; grid-row: 1; min-width: 0; }
+    .cart-item-info strong { font-size: .97rem; line-height: 1.35; display: block; }
+    .cart-item-total { grid-column: 2; grid-row: 1; justify-self: end; font-size: 1rem; }
+
+    .cart-item-actions {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .cart-item-actions .btn-qty {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        font-size: 1.1rem;
+        border-radius: 12px;
+    }
+
+    .cart-qty-input { width: 58px; height: 42px; border-radius: 12px; }
+
+    .cart-item-actions .btn-remove {
+        margin-left: auto;
+        white-space: nowrap;
+        padding: 0 16px;
+        height: 42px;
+        border-radius: 12px;
+        font-size: .85rem;
+    }
+
+    .cart-total { padding: 20px 16px; }
+    .cart-total h3 { font-size: 1.15rem; }
+    .cart-total .btn {
+        width: 100%;
+        margin: 6px 0 0;
+        padding: 14px 18px;
+    }
+}
+/* 桌機：直式影片不要被拉成 500px 寬的超高卡片 */
+@media (min-width: 821px) {
+    .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 280px));
+        justify-content: center;
+        gap: 18px;
+    }
+    .video-card.portrait { aspect-ratio: 9 / 16; }
+}
+
+.videos h2 { text-align: center; }
+.videos .section-sub { text-align: center; }
+@media (max-width: 820px) {
+    .video-grid {
+        max-width: 520px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+/* 飄浮黑塔：在 1366 這種寬度不要壓到內容 */
+@media (min-width: 821px) and (max-width: 1500px) {
+    .tower-right img.tower-big { width: 112px; opacity: .9; }
+    .tower-left img.tower-small { width: 56px; opacity: .75; }
+}
+/* 標題換行更漂亮（支援的瀏覽器才生效） */
+h2, .hero-sub, .section-sub, .contact-note, .pricing-note {
+    text-wrap: balance;
+}
+/* 背景照原樣保留，只加陰影讓字在圖上看得清楚（不改背景） */
+.hero h2 {
+    filter: drop-shadow(0 2px 8px rgba(10, 1, 20, .9)) drop-shadow(0 0 30px rgba(244, 114, 182, .35));
+}
+
+.hero .hero-eyebrow,
+.hero .hero-sub {
+    text-shadow: 0 2px 14px rgba(10, 1, 20, .95), 0 1px 2px rgba(10, 1, 20, .9);
+}
+
+.hero .hero-eyebrow { color: rgba(255, 255, 255, .88); }
+.hero .hero-sub { color: rgba(255, 255, 255, .92) !important; }
+
+@media (max-width: 820px) {
+    .hero .hero-eyebrow { color: rgba(255, 255, 255, .92); }
+}
+/* ============================================================
+   2026-12 第四輪：免費健檢 CTA、合作流程、關於我、手機底部按鈕
+   ============================================================ */
+
+/* 首屏 CTA 下面的補充說明 */
+.hero .hero-note {
+    margin: 18px auto 0;
+    max-width: 470px;
+    font-size: .85rem;
+    line-height: 1.7;
+    letter-spacing: .01em;
+    color: rgba(233, 213, 255, .85);
+    text-shadow: 0 2px 12px rgba(10, 1, 20, .95);
+}
+
+.hero .hero-note strong { color: #fff; font-weight: 700; }
+
+.cta-buttons .btn.primary { padding: 14px 26px; }
+
+/* ---------- 合作流程 ---------- */
+.how .section-sub { margin-bottom: 28px; }
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.step {
+    position: relative;
+    padding: 24px 20px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+}
+
+.step-no {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    margin-bottom: 14px;
+    font-size: .95rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #c026d3);
+    box-shadow: 0 6px 18px rgba(124, 58, 237, .4);
+}
+
+.step h3 { font-size: 1.02rem; letter-spacing: .02em; margin-bottom: 6px; }
+.step p { font-size: .86rem; line-height: 1.72; color: rgba(233, 213, 255, .78); }
+.step p strong { color: #fff; }
+
+/* ---------- 關於我 ---------- */
+.about-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.about-gif {
+    width: 128px;
+    height: 128px;
+    object-fit: contain;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 12px 26px rgba(124, 58, 237, .4));
+}
+
+.about-text { min-width: 0; }
+.about-text h2 { text-align: left; margin-bottom: 12px; }
+.about-text p { font-size: .93rem; line-height: 1.8; color: rgba(233, 213, 255, .82); margin-bottom: 8px; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-text p strong { color: #fff; }
+
+/* ---------- 手機底部快速按鈕 ---------- */
+.mobile-bar { display: none; }
+
+@media (max-width: 820px) {
+    body:has(.mobile-bar) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+    .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 950;
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 8px;
+        padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+        background: rgba(13, 2, 24, .88);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        backdrop-filter: blur(20px) saturate(160%);
+        border-top: 1px solid var(--line);
+    }
+
+    .bar-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 46px;
+        border: 0;
+        border-radius: 14px;
+        font-size: .9rem;
+        font-weight: 700;
+        font-family: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform .15s ease;
+    }
+
+    .bar-btn:active { transform: scale(.97); }
+    .bar-btn i { font-size: 1rem; }
+
+    .bar-ghost {
+        color: #fff;
+        background: rgba(255, 255, 255, .08);
+        border: 1px solid rgba(255, 255, 255, .16);
+    }
+
+    .bar-solid {
+        color: #fff;
+        background: linear-gradient(135deg, #a855f7, #ec4899);
+        box-shadow: 0 8px 22px rgba(236, 72, 153, .32);
+    }
+
+    .bar-solid em {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: 999px;
+        font-style: normal;
+        font-size: .72rem;
+        font-weight: 800;
+        background: rgba(0, 0, 0, .38);
+    }
+
+    /* 手機用底部按鈕取代右下角浮動圖示，避免兩個按鈕打架 */
+    .cart-float { display: none; }
+
+    .hero .hero-note { font-size: .8rem; margin-top: 16px; max-width: 300px; }
+    .cta-buttons .btn.primary { font-size: .92rem; padding: 13px 18px; }
+
+    .steps { grid-template-columns: 1fr; gap: 10px; }
+    .step {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        column-gap: 14px;
+        align-items: start;
+        padding: 15px 16px;
+    }
+    .step-no { grid-row: 1 / span 2; margin-bottom: 0; }
+    .step h3 { margin: 1px 0 3px; font-size: .97rem; }
+    .step p { grid-column: 2; font-size: .83rem; }
+
+    .about-card { flex-direction: column; gap: 14px; text-align: center; }
+    .about-gif { width: 76px; height: 76px; }
+    .about-text h2 { text-align: center; margin-bottom: 10px; }
+    .about-text p { font-size: .88rem; }
+}
+.how h2 { text-align: center; }
+/* ============================================================
+   托管月卡：優惠價 + 發光邊框 + 閃爍 + 輕輕抖動
+   ============================================================ */
+
+.plan-card.deal {
+    position: relative;
+    border: 1.5px solid transparent;
+    background:
+        linear-gradient(180deg, rgba(46, 13, 72, .94), rgba(26, 5, 51, .94)) padding-box,
+        linear-gradient(100deg, #fbbf24, #f472b6, #a855f7, #fbbf24) border-box;
+    background-size: auto, 300% 100%;
+    animation:
+        dealBorder 6s linear infinite,
+        dealGlow 3s ease-in-out infinite;
+}
+
+@keyframes dealBorder {
+    from { background-position: 0 0, 0% 0; }
+    to { background-position: 0 0, 300% 0; }
+}
+
+@keyframes dealGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 0 1px rgba(251, 191, 36, .10),
+            0 12px 40px rgba(124, 58, 237, .30);
+    }
+    50% {
+        box-shadow:
+            0 0 0 1px rgba(251, 191, 36, .35),
+            0 0 30px rgba(251, 191, 36, .22),
+            0 18px 56px rgba(236, 72, 153, .40);
+    }
+}
+
+/* 標籤：金色，像促銷貼紙 */
+.plan-tag.deal-tag {
+    background: linear-gradient(135deg, #fde68a, #fbbf24 45%, #f472b6);
+    color: #3b0764;
+    font-weight: 900;
+    letter-spacing: .12em;
+    box-shadow: 0 6px 20px rgba(251, 191, 36, .45);
+    animation: dealTag 2.6s ease-in-out infinite;
+}
+
+@keyframes dealTag {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.07); }
+}
+
+/* 「月卡」小標 */
+.deal-title-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 9px;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 800;
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, .45);
+    background: rgba(251, 191, 36, .10);
+    vertical-align: 3px;
+}
+
+/* 價格區：浮起來 + 週期性抖一下 */
+.deal-price-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 14px;
+    animation: dealWiggle 4.5s ease-in-out infinite;
+    transform-origin: 50% 60%;
+}
+
+@keyframes dealWiggle {
+    0%, 80%, 100% { transform: rotate(0deg) scale(1); }
+    82% { transform: rotate(-2.2deg) scale(1.04); }
+    84.5% { transform: rotate(2.2deg) scale(1.04); }
+    87% { transform: rotate(-1.4deg) scale(1.02); }
+    89.5% { transform: rotate(1deg) scale(1.01); }
+    92% { transform: rotate(0deg) scale(1); }
+}
+
+.deal-label {
+    display: inline-block;
+    margin-bottom: 4px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 900;
+    letter-spacing: .2em;
+    text-indent: .2em;
+    color: #3b0764;
+    background: linear-gradient(135deg, #fde68a, #fbbf24);
+    box-shadow: 0 4px 14px rgba(251, 191, 36, .4);
+}
+
+/* 價格：金色流光 */
+.plan-price.deal-price {
+    margin-bottom: 0;
+    font-size: clamp(2.2rem, 5.4vw, 2.9rem);
+    letter-spacing: .02em;
+    background: linear-gradient(100deg,
+        #fde68a 0%, #fbbf24 18%, #fff7d6 32%, #f472b6 50%,
+        #fbbf24 68%, #fde68a 85%, #fde68a 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: dealShine 3.4s linear infinite;
+    filter: drop-shadow(0 0 16px rgba(251, 191, 36, .30));
+}
+
+@keyframes dealShine {
+    from { background-position: 0% 0; }
+    to { background-position: -250% 0; }
+}
+
+.plan-card.deal .plan-meta {
+    margin-bottom: 16px;
+    color: rgba(253, 230, 138, .85);
+}
+
+/* 按鈕跟著呼吸 */
+.plan-card.deal .deal-btn {
+    background: linear-gradient(135deg, #f59e0b, #ec4899 65%, #a855f7);
+    box-shadow: 0 10px 26px rgba(236, 72, 153, .38);
+    animation: dealBtn 2.8s ease-in-out infinite;
+}
+
+@keyframes dealBtn {
+    0%, 100% { box-shadow: 0 8px 22px rgba(236, 72, 153, .30); }
+    50% { box-shadow: 0 12px 34px rgba(251, 191, 36, .45); }
+}
+
+@media (max-width: 820px) {
+    .plan-tag.deal-tag {
+        animation: none;
+        transform: translateX(-50%);
+    }
+    .deal-price-wrap { animation-duration: 5.5s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plan-card.deal,
+    .plan-tag.deal-tag,
+    .deal-price-wrap,
+    .plan-price.deal-price,
+    .plan-card.deal .deal-btn {
+        animation: none !important;
+    }
+}
