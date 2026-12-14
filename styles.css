@@ -2678,3 +2678,308 @@ h2, .hero-sub, .section-sub, .contact-note, .pricing-note {
         animation: none !important;
     }
 }
+/* ============================================================
+   2026-12 第五輪：安全承諾、首單試打、托管對比句
+   ============================================================ */
+
+/* 安全承諾小標 */
+.safety-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-indent: .18em;
+    color: var(--pink-light);
+    text-transform: uppercase;
+}
+
+.safety-kicker i { font-size: .9rem; }
+
+.safety-kicker::before,
+.safety-kicker::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 26px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(244, 114, 182, .55));
+}
+
+.safety-kicker::after {
+    background: linear-gradient(90deg, rgba(244, 114, 182, .55), transparent);
+}
+
+/* 四張安全卡：文字比原本長，放寬行高、左對齊比較好讀 */
+.trust-item {
+    text-align: left;
+    padding: 20px 18px;
+}
+
+.trust-item i {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(168, 85, 247, .85), rgba(236, 72, 153, .85));
+    box-shadow: 0 6px 16px rgba(124, 58, 237, .3);
+}
+
+.trust-item h4 {
+    font-size: 1.08rem;
+    letter-spacing: .02em;
+    margin-bottom: 7px;
+}
+
+.trust-item p {
+    font-size: .9rem;
+    line-height: 1.72;
+    color: rgba(233, 213, 255, .78);
+}
+
+/* 首單試打標籤（跟「最常點」一樣浮在卡片上緣，按鈕才會對齊） */
+.first-tag {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: .68rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-indent: .12em;
+    white-space: nowrap;
+    color: #05321f;
+    background: linear-gradient(135deg, #a7f3d0, #34d399);
+    box-shadow: 0 4px 12px rgba(52, 211, 153, .3);
+}
+
+/* 托管卡片的對比句 */
+.plan-card.deal .deal-compare {
+    margin: -4px 0 16px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: .78rem;
+    line-height: 1.65;
+    color: rgba(253, 230, 138, .92);
+    background: rgba(251, 191, 36, .08);
+    border: 1px dashed rgba(251, 191, 36, .28);
+}
+
+@media (max-width: 820px) {
+    .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .trust-item { padding: 15px 13px; }
+    .trust-item i { width: 32px; height: 32px; font-size: .85rem; margin-bottom: 9px; border-radius: 10px; }
+    .trust-item h4 { font-size: .92rem; }
+    .trust-item p { font-size: .78rem; line-height: 1.62; }
+    .safety-kicker { margin-bottom: 12px; font-size: .75rem; }
+    .safety-kicker::before, .safety-kicker::after { width: 18px; }
+}
+/* 只在手機換行，避免「免費」被拆成兩行 */
+.m-br { display: none; }
+
+@media (max-width: 820px) {
+    .m-br { display: inline; }
+    .hero .hero-note { max-width: 330px; }
+}
+/* ============================================================
+   2026-12 第六輪：電影感（A 案）
+   只改節奏與光線，不動背景圖、不動價格表
+   ============================================================ */
+
+/* ---------- 首屏：一整個螢幕的舞台 ---------- */
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--header-h) - 12px);
+    padding: clamp(56px, 9vh, 104px) 0 clamp(48px, 7vh, 80px);
+}
+
+.hero .container { width: 100%; }
+
+/* 舞台燈：兩顆很慢的光暈，只在首屏 */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(58% 42% at 50% 28%, rgba(236, 72, 153, .20), transparent 72%),
+        radial-gradient(46% 40% at 52% 78%, rgba(124, 58, 237, .26), transparent 76%);
+    animation: heroGlow 14s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+    from { opacity: .75; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.06); }
+}
+
+/* 標題：大、寬字距、慢呼吸 */
+.hero h2 {
+    font-size: clamp(2.6rem, 8.6vw, 5rem);
+    line-height: 1.08;
+    letter-spacing: .08em;
+    margin-bottom: clamp(20px, 3vh, 30px);
+    filter: drop-shadow(0 4px 18px rgba(10, 1, 20, .85)) drop-shadow(0 0 46px rgba(244, 114, 182, .38));
+}
+
+/* 眉標：上下細線，像片頭字幕 */
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: .72rem;
+    letter-spacing: .34em;
+    text-indent: .34em;
+    color: rgba(255, 255, 255, .82);
+    margin-bottom: clamp(16px, 3vh, 26px);
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+    content: "";
+    width: clamp(24px, 6vw, 54px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45));
+}
+
+.hero-eyebrow::after {
+    background: linear-gradient(90deg, rgba(255, 255, 255, .45), transparent);
+}
+
+.hero-sub {
+    font-size: clamp(.95rem, 1.5vw, 1.15rem) !important;
+    letter-spacing: .22em !important;
+    color: rgba(255, 255, 255, .9) !important;
+    margin-bottom: clamp(22px, 3vh, 30px) !important;
+}
+
+.status-badge { margin-bottom: clamp(22px, 3vh, 30px); }
+
+.cta-buttons .btn.primary {
+    padding: 16px 34px;
+    font-size: 1.02rem;
+    letter-spacing: .04em;
+    box-shadow: 0 14px 34px rgba(168, 85, 247, .34), 0 2px 0 rgba(255, 255, 255, .12) inset;
+}
+
+.hero-social { margin-top: clamp(22px, 3vh, 30px); }
+
+.hero-video { margin-top: clamp(34px, 6vh, 56px); }
+
+/* ---------- 區塊節奏：一屏一畫面 ---------- */
+.services, .pricing, .works, .faq, .contact, .cart-page, .videos, .how, .about {
+    padding: clamp(44px, 6vw, 76px) clamp(18px, 3.2vw, 38px);
+    margin-bottom: clamp(20px, 2.4vw, 30px);
+}
+
+h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    letter-spacing: .1em;
+    margin-bottom: 12px;
+}
+
+.section-sub, .pricing-note {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+}
+
+/* 區塊標題跟內容之間留白 */
+.services h2, .pricing h2, .works h2, .videos h2, .faq h2, .about h2, .contact h2, .how h2 {
+    margin-bottom: 14px;
+}
+
+.price-group-title { margin-top: clamp(26px, 3vw, 40px); }
+
+/* ---------- 進場動畫：慢一點、柔一點 ---------- */
+.reveal {
+    transform: translateY(26px);
+    transition: opacity .95s cubic-bezier(.22, .61, .36, 1), transform .95s cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width: 820px) {
+    .hero {
+        min-height: calc(100svh - 56px - 8px);
+        padding: 40px 0 36px;
+    }
+
+    .hero h2 {
+        font-size: clamp(2.2rem, 10.5vw, 2.9rem);
+        letter-spacing: .06em;
+    }
+
+    .hero-sub {
+        font-size: .88rem !important;
+        letter-spacing: .14em !important;
+    }
+
+    .hero-eyebrow {
+        font-size: .66rem;
+        letter-spacing: .26em;
+        text-indent: .26em;
+        gap: 10px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after { width: 22px; }
+
+    .services, .pricing, .works, .faq, .contact, .cart-page, .videos, .how, .about {
+        padding: 38px 16px;
+        margin-bottom: 16px;
+    }
+
+    /* 手機標題不要大到擠成三行 */
+    h2 { font-size: clamp(1.6rem, 7vw, 2.1rem); letter-spacing: .06em; }
+
+    .hero::after {
+        background:
+            radial-gradient(80% 40% at 50% 24%, rgba(236, 72, 153, .20), transparent 74%),
+            radial-gradient(70% 36% at 50% 72%, rgba(124, 58, 237, .24), transparent 78%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::after { animation: none; }
+}
+/* 手機：兩顆按鈕並排，不要疊成兩條全寬 */
+@media (max-width: 820px) {
+    .cta-buttons {
+        flex-wrap: nowrap;
+        gap: 8px;
+        margin-top: 4px;
+    }
+
+    .cta-buttons .btn {
+        padding: 13px 16px;
+        font-size: .9rem;
+        white-space: nowrap;
+    }
+
+    .cta-buttons .btn.primary {
+        flex: 1 1 auto;
+        padding: 13px 14px;
+        font-size: .9rem;
+        box-shadow: 0 10px 24px rgba(168, 85, 247, .3);
+    }
+
+    .cta-buttons .btn.primary i { margin-right: 4px; }
+
+    .cta-buttons .btn.secondary { flex: 0 0 auto; }
+}
+
+@media (max-width: 360px) {
+    .cta-buttons .btn { font-size: .84rem; padding: 12px 12px; }
+}

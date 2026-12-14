@@ -247,15 +247,21 @@ function buildOrderText() {
     const lines = cart.map(item => {
         const itemTotal = item.price * item.quantity;
         total += itemTotal;
-        return `・${item.name} x${item.quantity} = NT$ ${itemTotal}`;
+        return `・${item.name} ×${item.quantity} = NT$ ${itemTotal}`;
     });
     return [
-        '你好，我想委託代練：',
+        '【詢價】黑塔帽子代練',
+        '——————',
         ...lines,
+        '——————',
         `預估總計：NT$ ${total}`,
         '',
-        '我的角色池截圖：（附上）',
-        '可以的時間：（填寫）'
+        '伺服器：台服 / 國際服（請留一個）',
+        '目前進度：',
+        '希望交期：',
+        '角色池截圖：等一下補上',
+        '',
+        '（官網詢價清單自動產生，直接貼給我就好）'
     ].join('\n');
 }
 

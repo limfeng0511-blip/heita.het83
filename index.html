@@ -20,7 +20,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.png" sizes="any">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css?v=20261205d">
+    <link rel="stylesheet" href="styles.css?v=20261212b">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 </head>
 <body>
@@ -66,7 +66,7 @@
                     <button class="btn secondary" onclick="scrollToSection('pricing')">看價格</button>
                 </div>
 
-                <p class="hero-note">不用先付錢。丟角色池截圖，我看完再報價——<strong>不能滿我會直接說。</strong></p>
+                <p class="hero-note">不用先付錢。丟角色池截圖，我看完再報價——<strong>不能滿，我會直接說。</strong></p>
 
                 <div class="hero-social">
                     <a href="https://www.threads.com/@herta.hat83" target="_blank" rel="noopener noreferrer" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
@@ -96,33 +96,65 @@
             </div>
         </section>
 
-        <!-- ================= 信任標章 ================= -->
-        <section class="trust-bar reveal">
+        <!-- ================= 安全承諾 ================= -->
+        <section class="trust-bar reveal" id="safety">
             <div class="container">
+                <p class="safety-kicker"><i class="fas fa-shield-halved"></i> 四件事，先講清楚</p>
                 <div class="trust-grid">
                     <div class="trust-item">
-                        <i class="fas fa-star"></i>
-                        <h4>滿星才付</h4>
-                        <p>沒打滿不收費</p>
+                        <i class="fas fa-hand-pointer"></i>
+                        <h4>純手動，不開掛</h4>
+                        <p>不用腳本、不裝任何第三方程式。每一場都是我自己按的，操作都在錄影裡。</p>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-lock"></i>
+                        <h4>不碰你的資源</h4>
+                        <p>星瓊、抽卡、課金一律不動。真的需要動，我會先問你，你同意才做。</p>
                     </div>
                     <div class="trust-item">
                         <i class="fas fa-video"></i>
                         <h4>全程錄影</h4>
-                        <p>打完附影片存證</p>
+                        <p>打完附戰績截圖＋錄影。不滿意可以直接對畫面，不用聽我講。</p>
                     </div>
                     <div class="trust-item">
-                        <i class="fas fa-hand-holding-dollar"></i>
-                        <h4>分段付款</h4>
-                        <p>訂金 30%，完成後補尾款</p>
-                    </div>
-                    <div class="trust-item">
-                        <i class="fas fa-bolt"></i>
-                        <h4>當天可交</h4>
-                        <p>有空檔就能當天打完</p>
+                        <i class="fas fa-comment-dots"></i>
+                        <h4>每天回報</h4>
+                        <p>進度、卡在哪、建議怎麼補，都會講。不會收了錢就消失。</p>
                     </div>
                 </div>
             </div>
         </section>
+        <!-- ================= 怎麼合作 ================= -->
+        <section id="how" class="how reveal">
+            <div class="container">
+                <h2>怎麼合作</h2>
+                <p class="section-sub">四步就好。第一步完全免費，<br class="m-br">也不用把帳號交出來。</p>
+
+                <ol class="steps">
+                    <li class="step">
+                        <span class="step-no">1</span>
+                        <h3>私訊我</h3>
+                        <p>貼角色池截圖，告訴我想打哪個項目就好。</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-no">2</span>
+                        <h3>免費健檢</h3>
+                        <p>我告訴你這期能不能滿、還缺什麼、大概多久。<strong>不能滿我會直接說。</strong></p>
+                    </li>
+                    <li class="step">
+                        <span class="step-no">3</span>
+                        <h3>付 30% 訂金</h3>
+                        <p>確認要打再付訂金、約時段。訂金只是排隊，不是先收錢。</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-no">4</span>
+                        <h3>驗收再付尾款</h3>
+                        <p>打完附戰績截圖與錄影，你確認滿星才付剩下的。</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
         <!-- ================= 服務 ================= -->
         <section id="services" class="services reveal">
             <div class="container">
@@ -171,38 +203,6 @@
                 </div>
             </div>
         </section>
-        <!-- ================= 怎麼合作 ================= -->
-        <section id="how" class="how reveal">
-            <div class="container">
-                <h2>怎麼合作</h2>
-                <p class="section-sub">四步就好。第一步完全免費，也不用把帳號交出來。</p>
-
-                <ol class="steps">
-                    <li class="step">
-                        <span class="step-no">1</span>
-                        <h3>私訊我</h3>
-                        <p>貼角色池截圖，告訴我想打哪個項目就好。</p>
-                    </li>
-                    <li class="step">
-                        <span class="step-no">2</span>
-                        <h3>免費健檢</h3>
-                        <p>我告訴你這期能不能滿、還缺什麼、大概多久。<strong>不能滿我會直接說。</strong></p>
-                    </li>
-                    <li class="step">
-                        <span class="step-no">3</span>
-                        <h3>付 30% 訂金</h3>
-                        <p>確認要打再付訂金、約時段。訂金只是排隊，不是先收錢。</p>
-                    </li>
-                    <li class="step">
-                        <span class="step-no">4</span>
-                        <h3>驗收再付尾款</h3>
-                        <p>打完附戰績截圖與錄影，你確認滿星才付剩下的。</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-
         <!-- ================= 價格 ================= -->
         <section id="pricing" class="pricing reveal">
             <div class="container">
@@ -221,10 +221,10 @@
                     <div class="plan-grid">
                         <div class="plan-card featured">
                             <span class="plan-tag">最常點</span>
-                            <h4>星啓深淵 滿星</h4>
+                            <h4>三路深淵 滿星</h4>
                             <div class="plan-price">NT$ 350</div>
                             <p class="plan-meta"> 滿星才付</p>
-                            <button class="btn add-to-cart" onclick="addToCart('星啓深淵 滿星', 350)">加入詢價清單</button>
+                            <button class="btn add-to-cart" onclick="addToCart('三路深淵 滿星', 350)">加入詢價清單</button>
                         </div>
                         <div class="plan-card">
                             <h4>異相三騎士 滿星</h4>
@@ -233,6 +233,7 @@
                             <button class="btn add-to-cart" onclick="addToCart('異相三騎士 滿星', 250)">加入詢價清單</button>
                         </div>
                         <div class="plan-card">
+                            <span class="first-tag">首單試打</span>
                             <h4>王棋 滿星</h4>
                             <div class="plan-price">NT$ 150</div>
                             <p class="plan-meta"> 滿星才付</p>
@@ -294,6 +295,7 @@
                                 <li>每日回報進度</li>
                             </ul>
                             <p class="plan-meta">需固定時段 ｜ 名額有限，滿了就不再收</p>
+                            <p class="deal-compare">單打三次深淵就 1,050，托管還是 1,000，還含每日委託</p>
                             <button class="btn add-to-cart deal-btn" onclick="addToCart('全套托管（一個月）', 1000)">加入詢價清單</button>
                         </div>
                     </div>
@@ -513,8 +515,8 @@
                     <a class="contact-item" href="https://www.threads.com/@herta.hat83" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-threads"></i>
                         <div>
-                            <h3>Threads（最快回）</h3>
-                            <p>私訊詢價</p>
+                            <h3>Threads</h3>
+                            <p>最快回覆</p>
                         </div>
                     </a>
                     <a class="contact-item" href="https://www.instagram.com/herta.hat83/" target="_blank" rel="noopener noreferrer">
@@ -581,6 +583,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261205a"></script>
+    <script src="script.js?v=20261206a"></script>
 </body>
 </html>
